@@ -340,6 +340,24 @@
             box-shadow: 0 3px 10px rgba(244, 67, 54, 0.2);
         }
 
+        /* Estilos específicos para respuestas del repaso */
+        #respuesta-repaso-1,
+        #respuesta-repaso-2,
+        #respuesta-repaso-3,
+        #respuesta-repaso-4,
+        #respuesta-repaso-5 {
+            display: none !important;
+        }
+
+        #respuesta-repaso-1[style*="display: block"],
+        #respuesta-repaso-2[style*="display: block"],
+        #respuesta-repaso-3[style*="display: block"],
+        #respuesta-repaso-4[style*="display: block"],
+        #respuesta-repaso-5[style*="display: block"] {
+            display: block !important;
+            visibility: visible !important;
+        }
+
         .boton-reintentar {
             background: #244b5a;
             color: white;
@@ -1118,9 +1136,10 @@
         function mostrarRespuesta(numero) {
             const elemento = document.getElementById('respuesta-repaso-' + numero);
             if (elemento.style.display === 'none' || !elemento.style.display) {
-                elemento.style.display = 'block';
+                elemento.style.setProperty('display', 'block', 'important');
+                elemento.style.setProperty('visibility', 'visible', 'important');
             } else {
-                elemento.style.display = 'none';
+                elemento.style.setProperty('display', 'none', 'important');
             }
         }
 
