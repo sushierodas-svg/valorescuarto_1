@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los valores y la convivencia - Formación Ciudadana Grado 4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .contenedor-principal {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(36, 75, 90, 0.15);
+            overflow: hidden;
+        }
+
+        .diapositiva {
+            display: none;
+            min-height: 600px;
+            padding: 50px 40px;
+            background: white;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .diapositiva.activa {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== PORTADA ===== */
+        .portada {
+            background: linear-gradient(135deg, #db6015 0%, #993921 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .portada h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .portada .leccion-info {
+            font-size: 18px;
+            margin: 15px 0;
+            opacity: 0.95;
+        }
+
+        .portada .ilustracion {
+            margin: 40px 0;
+            font-size: 120px;
+        }
+
+        .portada .mensaje {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 30px;
+            color: #f7be00;
+        }
+
+        /* ===== ESTILOS GENERALES DE DIAPOSITIVAS ===== */
+        .titulo-principal {
+            color: #db6015;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .contenido-bloque {
+            width: 100%;
+            text-align: center;
+        }
+
+        .texto-principal {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .subtitulo {
+            color: #244b5a;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 25px 0 15px 0;
+        }
+
+        /* ===== OBJETIVO ===== */
+        .objetivo-card {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            border-left: 5px solid #db6015;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: left;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .objetivo-icon {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #f7be00;
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+        }
+
+        /* ===== PREGUNTAS DE REFLEXIÓN ===== */
+        .pregunta-reflexion {
+            background: #fff9e6;
+            border: 2px solid #f7be00;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .pregunta-reflexion strong {
+            color: #db6015;
+        }
+
+        .pregunta-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== PALABRAS CLAVE ===== */
+        .palabras-clave-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .palabra-clave-card {
+            background: linear-gradient(135deg, #244b5a 0%, #1f3d4d 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(36, 75, 90, 0.2);
+        }
+
+        .palabra-clave-card .termino {
+            font-size: 22px;
+            font-weight: bold;
+            color: #f7be00;
+            margin-bottom: 10px;
+        }
+
+        .palabra-clave-card .definicion {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e6f2ff;
+        }
+
+        .palabra-clave-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .contenido-dos-columnas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .columna-texto {
+            text-align: left;
+        }
+
+        .columna-imagen {
+            text-align: center;
+            font-size: 100px;
+        }
+
+        /* ===== EXPLORACIÓN VISUAL ===== */
+        .imagen-principal {
+            font-size: 150px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .elementos-interactivos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .elemento-clickeable {
+            background: linear-gradient(135deg, #f7be00 0%, #e8a800 100%);
+            color: #244b5a;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(247, 190, 0, 0.3);
+        }
+
+        .elemento-clickeable:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(247, 190, 0, 0.5);
+        }
+
+        .elemento-info {
+            background: #f0f8ff;
+            border-left: 4px solid #db6015;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-align: left;
+            display: none;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .elemento-info.mostrar {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 500px;
+            }
+        }
+
+        /* ===== ACTIVIDADES ===== */
+        .actividad-container {
+            width: 100%;
+            background: #f0f8ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .opcion-respuesta {
+            background: white;
+            border: 2px solid #244b5a;
+            padding: 15px 20px;
+            margin: 12px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .opcion-respuesta:hover {
+            background: #db6015;
+            color: white;
+            border-color: #db6015;
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px rgba(219, 96, 21, 0.3);
+        }
+
+        .opcion-respuesta.seleccionada {
+            background: #f7be00;
+            border-color: #f7be00;
+            color: #244b5a;
+            box-shadow: 0 5px 15px rgba(247, 190, 0, 0.4);
+        }
+
+        .retroalimentacion {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            display: none !important;
+            animation: fadeIn 0.4s ease;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .retroalimentacion.mostrar {
+            display: block !important;
+        }
+
+        .retroalimentacion.correcta {
+            background: #e8f5e9 !important;
+            border-left: 5px solid #4caf50 !important;
+            color: #2e7d32 !important;
+            border-radius: 8px !important;
+            box-shadow: 0 3px 10px rgba(76, 175, 80, 0.2);
+        }
+
+        .retroalimentacion.incorrecta {
+            background: #ffebee !important;
+            border-left: 5px solid #f44336 !important;
+            color: #c62828 !important;
+            border-radius: 8px !important;
+            box-shadow: 0 3px 10px rgba(244, 67, 54, 0.2);
+        }
+
+        .boton-reintentar {
+            background: #244b5a;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .boton-reintentar:hover {
+            background: #db6015;
+            transform: scale(1.05);
+        }
+
+        /* ===== JUEGO EDUCATIVO ===== */
+        .juego-clasificacion {
+            width: 100%;
+            margin: 30px 0;
+        }
+
+        .columnas-clasificacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .columna-clasificacion {
+            background: white;
+            border: 3px dashed #db6015;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 250px;
+        }
+
+        .columna-clasificacion .titulo-columna {
+            background: #db6015;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .item-arrastrable {
+            background: linear-gradient(135deg, #f7be00 0%, #e8a800 100%);
+            color: #244b5a;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: move;
+            font-weight: 600;
+            text-align: center;
+            border: 2px solid #db6015;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .item-arrastrable:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(219, 96, 21, 0.3);
+        }
+
+        .item-clasificado {
+            background: #4caf50 !important;
+            border-color: #2e7d32 !important;
+            color: white !important;
+            opacity: 0.8;
+        }
+
+        /* ===== SITUACIÓN PRÁCTICA ===== */
+        .situacion-card {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe6cc 100%);
+            border: 2px solid #f7be00;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .situacion-card .icono {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .situacion-card .descripcion {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .pregunta-reflexion-aplicacion {
+            background: white;
+            border-left: 4px solid #db6015;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* ===== REPASO FINAL ===== */
+        .pregunta-repaso {
+            background: white;
+            border: 2px solid #244b5a;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .pregunta-repaso .numero {
+            background: #db6015;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .pregunta-repaso .texto {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        /* ===== METACOGNICIÓN ===== */
+        .metacognicion-container {
+            background: linear-gradient(135deg, #e6f2ff 0%, #f0f8ff 100%);
+            border: 2px solid #244b5a;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .espacio-reflexion {
+            background: white;
+            border: 2px dashed #db6015;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 10px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        /* ===== CIERRE ===== */
+        .cierre-card {
+            background: linear-gradient(135deg, #db6015 0%, #f7be00 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .cierre-card .icono-logro {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .cierre-card .mensaje-final {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .cierre-card .submensaje {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        /* ===== NAVEGACIÓN ===== */
+        .controles-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: linear-gradient(90deg, #244b5a 0%, #1f3d4d 100%);
+            border-top: 3px solid #f7be00;
+        }
+
+        .boton-nav {
+            background: #f7be00;
+            color: #244b5a;
+            border: none;
+            font-size: 40px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(247, 190, 0, 0.3);
+        }
+
+        .boton-nav:hover:not(:disabled) {
+            background: #db6015;
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(219, 96, 21, 0.4);
+        }
+
+        .boton-nav:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .indicador-pagina {
+            color: #f7be00;
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .diapositiva {
+                padding: 30px 20px;
+            }
+
+            .titulo-principal {
+                font-size: 28px;
+            }
+
+            .portada h1 {
+                font-size: 32px;
+            }
+
+            .contenido-dos-columnas {
+                grid-template-columns: 1fr;
+            }
+
+            .columnas-clasificacion {
+                grid-template-columns: 1fr;
+            }
+
+            .boton-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 30px;
+            }
+
+            .palabras-clave-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .diapositiva {
+                padding: 20px 15px;
+                min-height: 500px;
+            }
+
+            .titulo-principal {
+                font-size: 22px;
+            }
+
+            .portada h1 {
+                font-size: 24px;
+            }
+
+            .texto-principal {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-principal">
+        <!-- DIAPOSITIVA 1: PORTADA -->
+        <div class="diapositiva portada activa">
+            <h1>Los valores y la convivencia</h1>
+            <div class="leccion-info">Formación Ciudadana | Grado 4 | Lección 1</div>
+            <div class="ilustracion">👥</div>
+            <p class="mensaje">Aprendemos juntos a vivir en armonía</p>
+        </div>
+
+        <!-- DIAPOSITIVA 2: OBJETIVOS DE APRENDIZAJE -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Objetivos de aprendizaje</div>
+            <div class="contenido-bloque" style="width: 100%; max-width: 600px;">
+                <div class="objetivo-card">
+                    <span class="objetivo-icon">1</span>
+                    <strong>Identificar valores fundamentales</strong> que nos ayudan a convivir con los demás en familia, escuela y comunidad.
+                </div>
+                <div class="objetivo-card">
+                    <span class="objetivo-icon">2</span>
+                    <strong>Reconocer la importancia</strong> del respeto, la tolerancia y la empatía en nuestras relaciones.
+                </div>
+                <div class="objetivo-card">
+                    <span class="objetivo-icon">3</span>
+                    <strong>Aplicar valores</strong> en situaciones cotidianas para mejorar la convivencia.
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 3: ACTIVACIÓN DE CONOCIMIENTOS PREVIOS -->
+        <div class="diapositiva">
+            <div class="titulo-principal">¿Qué sabemos ya?</div>
+            <div class="contenido-bloque" style="width: 100%; max-width: 700px;">
+                <div class="pregunta-reflexion">
+                    <div class="pregunta-icon">💭</div>
+                    <strong>¿Qué significa convivencia para ti?</strong>
+                    <p style="margin-top: 10px; font-size: 14px;">Piensa en cómo vivimos junto a otras personas cada día: en casa, en la escuela, en el parque...</p>
+                </div>
+                <div class="pregunta-reflexion">
+                    <div class="pregunta-icon">🤝</div>
+                    <strong>¿Cuáles son los valores más importantes en tu familia?</strong>
+                    <p style="margin-top: 10px; font-size: 14px;">Recuerda los momentos en que tus padres te hablan sobre ser honesto, respetuoso o amable.</p>
+                </div>
+                <div class="pregunta-reflexion">
+                    <div class="pregunta-icon">😊</div>
+                    <strong>¿Cómo actúas cuando quieres que todos estén contentos?</strong>
+                    <p style="margin-top: 10px; font-size: 14px;">Describe cosas que haces en tu grupo de amigos para que haya paz y alegría.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 4: PALABRAS CLAVE -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Palabras clave</div>
+            <div class="palabras-clave-grid">
+                <div class="palabra-clave-card">
+                    <div class="palabra-clave-icon">⭐</div>
+                    <div class="termino">Valores</div>
+                    <div class="definicion">Son creencias y principios que guían nuestro comportamiento y nos ayudan a ser buenas personas.</div>
+                </div>
+                <div class="palabra-clave-card">
+                    <div class="palabra-clave-icon">🤝</div>
+                    <div class="termino">Convivencia</div>
+                    <div class="definicion">Es la forma en que vivimos juntos, respetándonos, cooperando y resolviendo conflictos con diálogo.</div>
+                </div>
+                <div class="palabra-clave-card">
+                    <div class="palabra-clave-icon">💚</div>
+                    <div class="termino">Empatía</div>
+                    <div class="definicion">Es la capacidad de entender los sentimientos y necesidades de otras personas, poniéndose en su lugar.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 5: CONTENIDO - VALORES BÁSICOS (Parte 1) -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Valores fundamentales</div>
+            <div class="contenido-dos-columnas" style="width: 100%;">
+                <div class="columna-texto">
+                    <div class="subtitulo">🫱 Respeto</div>
+                    <p class="texto-principal">Es reconocer la dignidad y los derechos de los demás. Escuchamos, valoramos opiniones diferentes y tratamos a todos con cortesía.</p>
+                    
+                    <div class="subtitulo" style="margin-top: 30px;">💪 Responsabilidad</div>
+                    <p class="texto-principal">Cumplimos nuestras obligaciones, tanto en casa como en la escuela. Aceptamos las consecuencias de nuestras acciones.</p>
+                </div>
+                <div class="columna-imagen">👨‍👩‍👧‍👦</div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 6: CONTENIDO - VALORES BÁSICOS (Parte 2) -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Valores fundamentales (continuación)</div>
+            <div class="contenido-dos-columnas" style="width: 100%;">
+                <div class="columna-imagen">💎</div>
+                <div class="columna-texto">
+                    <div class="subtitulo">💖 Honestidad</div>
+                    <p class="texto-principal">Decimos la verdad, incluso cuando es difícil. Actuamos de manera sincera y auténtica con nosotros mismos y con los demás.</p>
+                    
+                    <div class="subtitulo" style="margin-top: 30px;">🤝 Solidaridad</div>
+                    <p class="texto-principal">Ayudamos a quienes lo necesitan. Nos preocupamos por el bienestar de otros y compartimos lo que tenemos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 7: CONTENIDO - CONVIVENCIA EN CONTEXTOS -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Convivencia en diferentes espacios</div>
+            <div class="contenido-bloque" style="width: 100%; max-width: 700px;">
+                <div class="objetivo-card" style="background: #fff9e6; border-left-color: #db6015;">
+                    <strong style="color: #db6015;">En la familia:</strong>
+                    <p style="margin-top: 8px;">Respetamos, ayudamos con quehaceres, expresamos afecto, resolvemos conflictos con diálogo y cuidamos a todos los miembros.</p>
+                </div>
+                <div class="objetivo-card" style="background: #e6f7ff; border-left-color: #244b5a;">
+                    <strong style="color: #244b5a;">En la escuela:</strong>
+                    <p style="margin-top: 8px;">Seguimos normas, respetamos a maestros y compañeros, colaboramos en equipo, cuidamos las cosas comunes y resolvemos problemas pacíficamente.</p>
+                </div>
+                <div class="objetivo-card" style="background: #f0f9ff; border-left-color: #f7be00;">
+                    <strong style="color: #db6015;">En la comunidad:</strong>
+                    <p style="margin-top: 8px;">Respetamos el espacio público, ayudamos a vecinos, cuidamos el ambiente y contribuimos al bien común.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 8: EXPLORACIÓN VISUAL -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Exploremos comportamientos de convivencia</div>
+            <div class="imagen-principal">🌍</div>
+            <p class="texto-principal" style="margin: 20px 0;">Haz clic en los botones para explorar acciones que promueven buena convivencia:</p>
+            <div class="elementos-interactivos">
+                <button class="elemento-clickeable" onclick="mostrarExplicacion(1)">Escuchar activamente</button>
+                <button class="elemento-clickeable" onclick="mostrarExplicacion(2)">Incluir a otros</button>
+                <button class="elemento-clickeable" onclick="mostrarExplicacion(3)">Pedir perdón</button>
+                <button class="elemento-clickeable" onclick="mostrarExplicacion(4)">Colaborar</button>
+            </div>
+            <div id="info-elemento-1" class="elemento-info">
+                <strong>🎧 Escuchar activamente:</strong> Prestar atención a lo que otros dicen, sin interrumpir. Muestra que importa lo que piensan, genera confianza y permite resolver malentendidos.
+            </div>
+            <div id="info-elemento-2" class="elemento-info">
+                <strong>👥 Incluir a otros:</strong> Invitar a participar a quienes se sienten solos. Todos tienen derecho a ser parte del grupo y a sentirse valorados.
+            </div>
+            <div id="info-elemento-3" class="elemento-info">
+                <strong>🤲 Pedir perdón:</strong> Reconocer nuestros errores y disculparnos sinceramente. Reparamos la relación y mostramos madurez emocional.
+            </div>
+            <div id="info-elemento-4" class="elemento-info">
+                <strong>🤝 Colaborar:</strong> Trabajar juntos para lograr objetivos comunes. Cada uno aporta sus habilidades y todos se benefician.
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 9: ACTIVIDAD DE COMPRENSIÓN -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Actividad: ¿Cuál es el valor correcto?</div>
+            <div class="actividad-container">
+                <p class="texto-principal">Lee cada situación y selecciona el valor principal que se refleja:</p>
+                
+                <div style="margin: 25px 0; text-align: left;">
+                    <p style="font-weight: bold; color: #244b5a; margin-bottom: 12px;">📖 Situación 1: Mariana ayuda a su hermano menor con los deberes aunque está cansada.</p>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(1, 'solidaridad')">
+                        A) Solidaridad
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(1, 'generosidad')">
+                        B) Generosidad
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(1, 'justicia')">
+                        C) Justicia
+                    </div>
+                </div>
+
+                <div style="margin: 25px 0; text-align: left;">
+                    <p style="font-weight: bold; color: #244b5a; margin-bottom: 12px;">📖 Situación 2: Carlos admite que rompió el jarrón de la escuela, aunque nadie lo vio.</p>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(2, 'honestidad')">
+                        A) Honestidad
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(2, 'inteligencia')">
+                        B) Inteligencia
+                    </div>
+                    <div class="opcion-respuesta" onclick="verificarRespuesta(2, 'belleza')">
+                        C) Belleza
+                    </div>
+                </div>
+
+                <div id="retroalimentacion-actividad" class="retroalimentacion"></div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 10: JUEGO EDUCATIVO - CLASIFICACIÓN -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Juego: Clasificar valores</div>
+            <p class="texto-principal">Relaciona cada acción con el valor que representa. Selecciona cada acción:</p>
+            <div class="juego-clasificacion">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px;">
+                        <div class="item-arrastrable" onclick="seleccionarAccion(this, 'Ser puntual a clase')">Ser puntual a clase</div>
+                        <div class="item-arrastrable" onclick="seleccionarAccion(this, 'Escuchar a un amigo triste')">Escuchar a un amigo triste</div>
+                        <div class="item-arrastrable" onclick="seleccionarAccion(this, 'Compartir tu almuerzo')">Compartir tu almuerzo</div>
+                        <div class="item-arrastrable" onclick="seleccionarAccion(this, 'No mentir a los padres')">No mentir a los padres</div>
+                    </div>
+                </div>
+                <div class="columnas-clasificacion">
+                    <div class="columna-clasificacion">
+                        <div class="titulo-columna">🫱 Respeto</div>
+                        <div id="categoria-respeto" class="zona-clasificacion" style="min-height: 200px;"></div>
+                    </div>
+                    <div class="columna-clasificacion">
+                        <div class="titulo-columna">💖 Honestidad</div>
+                        <div id="categoria-honestidad" class="zona-clasificacion" style="min-height: 200px;"></div>
+                    </div>
+                </div>
+                <div class="columnas-clasificacion">
+                    <div class="columna-clasificacion">
+                        <div class="titulo-columna">🤝 Solidaridad</div>
+                        <div id="categoria-solidaridad" class="zona-clasificacion" style="min-height: 200px;"></div>
+                    </div>
+                    <div class="columna-clasificacion">
+                        <div class="titulo-columna">💪 Responsabilidad</div>
+                        <div id="categoria-responsabilidad" class="zona-clasificacion" style="min-height: 200px;"></div>
+                    </div>
+                </div>
+                <div id="retroalimentacion-juego" class="retroalimentacion" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 11: APLICACIÓN PRÁCTICA -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Aplicación práctica</div>
+            <div class="contenido-bloque" style="width: 100%; max-width: 700px;">
+                <div class="situacion-card">
+                    <div class="icono">⚡</div>
+                    <div class="descripcion">
+                        <strong>Situación:</strong> En el descanso, ves que tu amigo se siente solo porque sus compañeros están jugando sin incluirlo. Quiere jugar contigo, pero otros niños dicen que no es bueno para el juego. ¿Qué haces?
+                    </div>
+                    <div class="pregunta-reflexion-aplicacion">
+                        💭 <strong>Reflexión:</strong> ¿Qué valores aplicarías aquí? ¿Cómo ayudarías a tu amigo sin perder tus otras amistades?
+                    </div>
+                    <div class="retroalimentacion correcta" style="display: block; margin-top: 20px;">
+                        <strong>✨ Respuesta sugerida:</strong> Podrías practicar solidaridad incluyéndolo en tu juego, respeto reconociendo que todos merecen ser amigos, y responsabilidad mostrando a otros que es mejor cuando más personas participan. Demuestras valores que fortalecen la convivencia.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 12: REPASO FINAL -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Repaso final</div>
+            <div class="actividad-container">
+                <p class="texto-principal" style="margin-bottom: 10px;">Responde estas preguntas para reforzar lo aprendido:</p>
+                <div style="background: #fff9e6; border: 2px solid #f7be00; padding: 15px; border-radius: 8px; margin-bottom: 25px; font-size: 14px; color: #333;">
+                    <strong style="color: #db6015;">💡 Instrucción importante:</strong> Intenta responder mentalmente cada pregunta <strong>sin ver la respuesta</strong>. Piensa bien tu respuesta, y solo después haz clic en "Ver respuesta" para conocer la respuesta sugerida y aprender más.
+                </div>
+                
+                <div class="pregunta-repaso">
+                    <div class="numero">1</div>
+                    <div class="texto"><strong>¿Qué es la convivencia?</strong></div>
+                    <div style="display: none;" id="respuesta-repaso-1" class="retroalimentacion correcta">
+                        Es la forma en que vivimos juntos respetándonos, cooperando y resolviendo conflictos con diálogo. Ocurre en la familia, escuela y comunidad.
+                    </div>
+                    <button class="boton-reintentar" onclick="mostrarRespuesta(1)">Ver respuesta</button>
+                </div>
+
+                <div class="pregunta-repaso">
+                    <div class="numero">2</div>
+                    <div class="texto"><strong>Menciona dos valores importantes para la convivencia.</strong></div>
+                    <div style="display: none;" id="respuesta-repaso-2" class="retroalimentacion correcta">
+                        Cualquiera de estos: Respeto, Honestidad, Solidaridad, Responsabilidad, Empatía, Tolerancia. Todos son fundamentales para vivir en armonía con otros.
+                    </div>
+                    <button class="boton-reintentar" onclick="mostrarRespuesta(2)">Ver respuesta</button>
+                </div>
+
+                <div class="pregunta-repaso">
+                    <div class="numero">3</div>
+                    <div class="texto"><strong>¿Qué significa ser empático?</strong></div>
+                    <div style="display: none;" id="respuesta-repaso-3" class="retroalimentacion correcta">
+                        Es entender y compartir los sentimientos de otros. Implica ponerse en el lugar del otro para comprenderlo mejor y actuar con compasión.
+                    </div>
+                    <button class="boton-reintentar" onclick="mostrarRespuesta(3)">Ver respuesta</button>
+                </div>
+
+                <div class="pregunta-repaso">
+                    <div class="numero">4</div>
+                    <div class="texto"><strong>¿Por qué el respeto es fundamental en la convivencia?</strong></div>
+                    <div style="display: none;" id="respuesta-repaso-4" class="retroalimentacion correcta">
+                        Porque reconoce la dignidad de cada persona, permite que aceptemos diferencias, genera confianza y crea un ambiente seguro donde todos pueden ser ellos mismos.
+                    </div>
+                    <button class="boton-reintentar" onclick="mostrarRespuesta(4)">Ver respuesta</button>
+                </div>
+
+                <div class="pregunta-repaso">
+                    <div class="numero">5</div>
+                    <div class="texto"><strong>¿Cuál es una acción que refleja responsabilidad?</strong></div>
+                    <div style="display: none;" id="respuesta-repaso-5" class="retroalimentacion correcta">
+                        Cumplir con tus tareas, llegar a tiempo, cuidar las cosas, aceptar las consecuencias de tus actos, o ayudar sin que te lo pidan. Todas muestran responsabilidad.
+                    </div>
+                    <button class="boton-reintentar" onclick="mostrarRespuesta(5)">Ver respuesta</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 13: METACOGNICIÓN -->
+        <div class="diapositiva">
+            <div class="titulo-principal">Reflexión sobre mi aprendizaje</div>
+            <div class="metacognicion-container">
+                <p class="texto-principal">Piensa en tu propio proceso de aprendizaje y responde mentalmente:</p>
+                
+                <div style="margin: 20px 0; text-align: left; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    <p style="font-weight: bold; color: #244b5a; margin: 15px 0;">🎯 ¿Qué aprendí hoy?</p>
+                    <div class="espacio-reflexion">
+                        Identifica los conceptos principales: valores, convivencia, respeto, honestidad, solidaridad...
+                    </div>
+
+                    <p style="font-weight: bold; color: #244b5a; margin: 15px 0; margin-top: 25px;">⭐ ¿Qué fue lo más importante?</p>
+                    <div class="espacio-reflexion">
+                        Considera: Que los valores guían nuestro comportamiento y son esenciales para vivir juntos en paz.
+                    </div>
+
+                    <p style="font-weight: bold; color: #244b5a; margin: 15px 0; margin-top: 25px;">🔄 ¿Cómo puedo aplicar esto en mi vida?</p>
+                    <div class="espacio-reflexion">
+                        Piensa en acciones concretas: escuchar mejor, ayudar más, ser honesto, incluir a otros...
+                    </div>
+
+                    <p style="font-weight: bold; color: #244b5a; margin: 15px 0; margin-top: 25px;">❓ ¿Qué me gustaría aprender más?</p>
+                    <div class="espacio-reflexion">
+                        Qué aspectos de la convivencia te interesan: resolución de conflictos, empatía, liderazgo...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 14: CIERRE -->
+        <div class="diapositiva cierre-card">
+            <div class="icono-logro">🏆</div>
+            <div class="mensaje-final">¡Lo hiciste muy bien!</div>
+            <div class="submensaje">Completaste la lección sobre Los valores y la convivencia</div>
+            <p style="font-size: 16px; line-height: 1.8; margin: 20px 0;">
+                Ahora entiendes que los valores como el respeto, la honestidad, la solidaridad y la responsabilidad son fundamentales para una buena convivencia. 
+                <br><br>
+                <strong>Recuerda:</strong> Cada día tienes la oportunidad de practicar estos valores con tu familia, en la escuela y en tu comunidad. 
+                <br><br>
+                ¡Tú eres parte importante de un mundo mejor!
+            </p>
+            <div style="margin-top: 30px; font-size: 40px;">✨ 👥 🌍 💖</div>
+        </div>
+
+        <!-- CONTROLES DE NAVEGACIÓN -->
+        <div class="controles-navegacion">
+            <button class="boton-nav" id="boton-anterior" onclick="diapositivaAnterior()">⬅️</button>
+            <div class="indicador-pagina">
+                <span id="pagina-actual">1</span> / <span id="pagina-total">14</span>
+            </div>
+            <button class="boton-nav" id="boton-siguiente" onclick="diapositrivaSiguiente()">➡️</button>
+        </div>
+    </div>
+
+    <script>
+        let diapositivaActual = 1;
+        const totalDiapositivas = 14;
+        const accionesClasificadas = {
+            'respeto': [],
+            'honestidad': [],
+            'solidaridad': [],
+            'responsabilidad': []
+        };
+
+        const respuestasCorrectas = {
+            'respeto': ['Ser puntual a clase', 'Escuchar a un amigo triste'],
+            'honestidad': ['No mentir a los padres'],
+            'solidaridad': ['Compartir tu almuerzo'],
+            'responsabilidad': ['Ser puntual a clase']
+        };
+
+        function actualizarDiapositiva() {
+            // Ocultar todas las diapositivas
+            const diapositivas = document.querySelectorAll('.diapositiva');
+            diapositivas.forEach(d => d.classList.remove('activa'));
+
+            // Mostrar la diapositiva actual
+            diapositivas[diapositivaActual - 1].classList.add('activa');
+
+            // Actualizar indicador
+            document.getElementById('pagina-actual').textContent = diapositivaActual;
+
+            // Actualizar estado de botones
+            document.getElementById('boton-anterior').disabled = diapositivaActual === 1;
+            document.getElementById('boton-siguiente').disabled = diapositivaActual === totalDiapositivas;
+
+            // Scroll hacia arriba
+            window.scrollTo(0, 0);
+        }
+
+        function diapositivaAnterior() {
+            if (diapositivaActual > 1) {
+                diapositivaActual--;
+                actualizarDiapositiva();
+            }
+        }
+
+        function diapositrivaSiguiente() {
+            if (diapositivaActual < totalDiapositivas) {
+                diapositivaActual++;
+                actualizarDiapositiva();
+            }
+        }
+
+        function mostrarExplicacion(numero) {
+            const info = document.getElementById('info-elemento-' + numero);
+            const elementos = document.querySelectorAll('.elemento-info');
+            elementos.forEach(e => e.classList.remove('mostrar'));
+            info.classList.add('mostrar');
+        }
+
+        function verificarRespuesta(numero, respuesta) {
+            const respuestasCorrectas = {
+                1: 'solidaridad',
+                2: 'honestidad'
+            };
+
+            const retroalimentacion = document.getElementById('retroalimentacion-actividad');
+            const esCorrecta = respuesta === respuestasCorrectas[numero];
+
+            if (esCorrecta) {
+                retroalimentacion.className = 'retroalimentacion correcta mostrar';
+                retroalimentacion.innerHTML = `
+                    <strong>✅ ¡Correcto!</strong> Identificaste el valor correctamente. ¡Excelente comprensión!
+                    <br><br><button class="boton-reintentar" onclick="limpiarRetroalimentacion()">Intentar otra</button>
+                `;
+            } else {
+                retroalimentacion.className = 'retroalimentacion incorrecta mostrar';
+                retroalimentacion.innerHTML = `
+                    <strong>❌ No es la respuesta correcta.</strong> Piensa en qué valor específico se refleja en la acción. Analiza bien el comportamiento y vuelve a intentar.
+                    <br><br><button class="boton-reintentar" onclick="limpiarRetroalimentacion()">Reintentar</button>
+                `;
+            }
+
+            // Scroll automático para que vea la retroalimentación
+            setTimeout(() => {
+                retroalimentacion.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        function limpiarRetroalimentacion() {
+            const retroalimentacion = document.getElementById('retroalimentacion-actividad');
+            retroalimentacion.className = 'retroalimentacion';
+            retroalimentacion.innerHTML = '';
+        }
+
+        function seleccionarAccion(elemento, accion) {
+            const categoriasCorrectas = {
+                'Ser puntual a clase': 'responsabilidad',
+                'Escuchar a un amigo triste': 'respeto',
+                'Compartir tu almuerzo': 'solidaridad',
+                'No mentir a los padres': 'honestidad'
+            };
+
+            const categoriaCorrecta = categoriasCorrectas[accion];
+            const contenedor = document.getElementById('categoria-' + categoriaCorrecta);
+            
+            // Crear elemento clasificado
+            const elementoClasificado = document.createElement('div');
+            elementoClasificado.className = 'item-arrastrable item-clasificado';
+            elementoClasificado.textContent = accion;
+            elementoClasificado.style.cursor = 'default';
+            elementoClasificado.style.pointerEvents = 'none';
+            
+            contenedor.appendChild(elementoClasificado);
+            elemento.style.opacity = '0.3';
+            elemento.style.pointerEvents = 'none';
+
+            accionesClasificadas[categoriaCorrecta].push(accion);
+            verificarClasificacionCompleta();
+        }
+
+        function verificarClasificacionCompleta() {
+            const totalAcciones = 4;
+            const accionesClasificadasTotal = Object.values(accionesClasificadas).flat().length;
+
+            if (accionesClasificadasTotal === totalAcciones) {
+                const retroalimentacion = document.getElementById('retroalimentacion-juego');
+                retroalimentacion.innerHTML = `
+                    <div class="retroalimentacion correcta mostrar">
+                        <strong>🎉 ¡Excelente clasificación!</strong> Relacionaste correctamente cada acción con su valor. Comprendes bien cómo los comportamientos reflejan valores específicos.
+                    </div>
+                `;
+            }
+        }
+
+        function mostrarRespuesta(numero) {
+            const elemento = document.getElementById('respuesta-repaso-' + numero);
+            if (elemento.style.display === 'none' || !elemento.style.display) {
+                elemento.style.display = 'block';
+            } else {
+                elemento.style.display = 'none';
+            }
+        }
+
+        // Inicializar
+        actualizarDiapositiva();
+
+        // Teclado (opcional: flechas del teclado)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') diapositivaAnterior();
+            if (e.key === 'ArrowRight') diapositrivaSiguiente();
+        });
+    </script>
+</body>
+</html>
